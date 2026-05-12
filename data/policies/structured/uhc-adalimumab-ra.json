@@ -1,0 +1,50 @@
+{
+  "id": "uhc-adalimumab-ra",
+  "payer": "UHC",
+  "plan": "Commercial",
+  "policyTitle": "UnitedHealthcare Adalimumab Clinical Policy",
+  "drug": {
+    "brandName": "Humira",
+    "genericName": "adalimumab",
+    "aliases": ["adalimumab", "humira"],
+    "products": [
+      { "name": "Humira", "tier": "preferred" },
+      { "name": "Hadlima", "tier": "preferred" },
+      { "name": "Amjevita", "tier": "non-preferred" }
+    ]
+  },
+  "indication": "Rheumatoid Arthritis",
+  "coverageStatus": "covered-with-pa",
+  "paRequired": true,
+  "diagnosisRequirements": [
+    {
+      "icd10Codes": ["M05.*", "M06.*"],
+      "description": "Moderately to severely active RA",
+      "evidenceText": "Documented diagnosis of moderately to severely active rheumatoid arthritis.",
+      "source": { "document": "UHC_Adalimumab_2026.pdf", "page": 1, "section": "Clinical Criteria" }
+    }
+  ],
+  "stepTherapy": [
+    {
+      "drugName": "methotrexate",
+      "dosage": "Weekly max tolerated",
+      "duration": "6 weeks",
+      "failureCriteria": "inadequate response",
+      "evidenceText": "Trial of at least 6 weeks of methotrexate is required prior to biologics.",
+      "source": { "document": "UHC_Adalimumab_2026.pdf", "page": 2, "section": "Step Therapy" }
+    }
+  ],
+  "otherRequirements": [
+    {
+      "category": "TB Test",
+      "requirement": "Negative TB test",
+      "evidenceText": "Member has been screened for latent tuberculosis infection.",
+      "source": { "document": "UHC_Adalimumab_2026.pdf", "page": 3, "section": "Requirements" }
+    }
+  ],
+  "sourceDocument": {
+    "filename": "UHC_Adalimumab_2026.pdf",
+    "retrievalDate": "2026-05-10",
+    "effectiveDate": "2026-01-01"
+  }
+}

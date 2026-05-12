@@ -1,0 +1,76 @@
+{
+  "id": "aetna-adalimumab-ra",
+  "payer": "Aetna",
+  "plan": "Commercial",
+  "policyTitle": "Aetna Adalimumab Prior Authorization Policy",
+  "drug": {
+    "brandName": "Humira",
+    "genericName": "adalimumab",
+    "aliases": ["adalimumab", "humira"],
+    "products": [
+      {
+        "name": "Humira (40mg/0.8mL prefilled syringe)",
+        "tier": "preferred",
+        "aliases": []
+      },
+      {
+        "name": "Hyrimoz",
+        "tier": "preferred",
+        "aliases": ["adalimumab-adaz"]
+      },
+      {
+        "name": "Amjevita",
+        "tier": "non-preferred",
+        "aliases": ["adalimumab-atto"]
+      }
+    ]
+  },
+  "indication": "Rheumatoid Arthritis",
+  "coverageStatus": "covered-with-pa",
+  "paRequired": true,
+  "diagnosisRequirements": [
+    {
+      "icd10Codes": ["M05.*", "M06.*"],
+      "description": "Moderately to severely active RA",
+      "evidenceText": "Member must have a diagnosis of moderately to severely active rheumatoid arthritis (RA).",
+      "source": {
+        "document": "Aetna_RA_PA_Policy_2026.pdf",
+        "page": 2,
+        "section": "Clinical Criteria"
+      }
+    }
+  ],
+  "stepTherapy": [
+    {
+      "drugName": "methotrexate",
+      "dosage": "15mg/week",
+      "duration": "3 months",
+      "failureCriteria": "inadequate response",
+      "evidenceText": "Documented trial and failure of at least a 3-month trial of methotrexate at 15mg or higher per week.",
+      "source": {
+        "document": "Aetna_RA_PA_Policy_2026.pdf",
+        "page": 3,
+        "section": "Step Therapy Requirements"
+      }
+    }
+  ],
+  "otherRequirements": [
+    {
+      "category": "prescriber qualification",
+      "requirement": "Rheumatologist",
+      "evidenceText": "The medication must be prescribed by or in consultation with a board-certified rheumatologist.",
+      "source": {
+        "document": "Aetna_RA_PA_Policy_2026.pdf",
+        "page": 1,
+        "section": "Prescriber Requirements"
+      },
+      "ambiguous": false
+    }
+  ],
+  "sourceDocument": {
+    "filename": "Aetna_RA_PA_Policy_2026.pdf",
+    "url": "https://aetna.com/policies/adalimumab-2026",
+    "retrievalDate": "2026-05-10",
+    "effectiveDate": "2026-01-01"
+  }
+}

@@ -1,0 +1,10 @@
+
+> inovationhacks_2@1.0.0 start
+> node --import tsx/esm src/mcp/index.ts
+
+Loaded 7 policies
+Warning: Server is binding to 0.0.0.0 without DNS rebinding protection. Consider using the allowedHosts option to restrict allowed hosts, or use authentication to protect your server.
+PolicyPilot MCP server listening on port 3000
+Loaded 7 policies
+Health check: http://localhost:3000/health
+MCP endpoint: http://localhost:3000/mcp
