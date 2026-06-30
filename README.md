@@ -1,291 +1,136 @@
 # PolicyPilot
 
-PolicyPilot is a comprehensive policy intelligence platform that helps healthcare organizations understand drug coverage across multiple payers. The application provides tools for policy comparison, change tracking, evidence exploration, and AI-powered policy chat.
+**Healthcare policy intelligence platform — coverage answers in seconds, not hours.**
 
-## Features
-
-- **Drug Coverage Search**: Search and compare drug coverage across multiple payers
-- **Cross-Payer Comparison**: Side-by-side policy comparison with visual indicators
-- **Policy Insights**: Analyze policy trends and coverage patterns
-- **Change Tracking**: Monitor policy changes and updates over time
-- **Data Management**: Upload and manage policy documents and formularies
-- **Evidence Explorer**: Search policy documents by keywords
-- **AI-Powered Chat**: Ask questions about policies using grounded AI chat
-- **Patient Readiness Checking**: Check if patients meet prior authorization criteria via AI chat (see Chat Features below)
-
-## Design System
-
-PolicyPilot uses a modern cream theme design system built with CSS custom properties for consistent, maintainable styling across the application.
-
-### Cream Theme
-
-The application features a warm, inviting cream color palette that provides excellent readability and a professional appearance:
-
-- **Base Background**: `#FAF9F6` - Warm cream for main application background
-- **Card Backgrounds**: `#FFFFFF` - Pure white for elevated surfaces
-- **Accent Color**: `#0A7EA4` - Teal/cyan for interactive elements and primary actions
-
-### Design Principles
-
-1. **Visual Hierarchy**: Card-based layouts with consistent spacing and shadows
-2. **Accessibility**: WCAG AA compliant color contrast ratios (4.5:1 minimum)
-3. **Responsive Design**: Adapts gracefully from desktop to mobile
-4. **Smooth Interactions**: GPU-accelerated transitions and animations
-5. **Keyboard Navigation**: Full keyboard accessibility with visible focus indicators
-
-### Key Design Features
-
-#### Typography
-- **Font Family**: Inter (sans-serif) for UI, IBM Plex Mono for code
-- **Scale**: 7 font sizes from 12px to 32px
-- **Weights**: 400 (normal), 500 (medium), 600 (semibold), 700 (bold)
-
-#### Spacing
-- **8px-based scale**: Consistent spacing from 4px to 48px
-- **Card Padding**: 16px to 24px
-- **Section Gaps**: 16px to 48px
-
-#### Border Radius
-- **Small Elements**: 4px to 8px
-- **Cards**: 16px to 24px
-- **Pills/Badges**: 9999px (fully rounded)
-
-#### Shadows
-- **Cards**: Subtle elevation with `0 4px 6px rgba(0, 0, 0, 0.1)`
-- **Modals**: Stronger elevation with `0 10px 15px rgba(0, 0, 0, 0.1)`
-- **Hover States**: Increased shadow for visual feedback
-
-#### Transitions
-- **Fast**: 150ms for buttons and quick interactions
-- **Base**: 200ms for cards and standard transitions
-- **Slow**: 300ms for layout changes
-
-### Documentation
-
-- **Design System Guide**: `docs/design-system.md` - Complete documentation of CSS custom properties, color palette, typography, spacing, and more
-- **Component Usage Guide**: `docs/component-guide.md` - Practical examples and guidelines for using UI components
-
-## Component Library
-
-PolicyPilot includes a comprehensive set of reusable components:
-
-### Card Components
-- **Policy Card**: Display policy information in search results
-- **Detail Card**: Show detailed information sections
-- **Compare Highlight Card**: Display comparison highlights
-- **Ingestion Source Card**: Show ingestion source information
-
-### Button Components
-- **Primary Button**: Main call-to-action buttons
-- **Page Navigation Button**: Tab navigation between major sections
-- **Tab Button**: Sub-navigation within panels
-
-### Form Components
-- **Text Input**: Single-line text input with focus states
-- **Select Dropdown**: Dropdown selection with consistent styling
-- **Textarea**: Multi-line text input
-- **Search Input**: Search functionality with icon
-
-### Status Badge Components
-- **Coverage Status**: Covered, PA Required, Not Covered, Listed
-- **Generic Status**: Success, Warning, Error, Neutral, Info
-- **Ingestion Status**: Normalized, Partial, Stored, Rejected
-
-### Navigation Components
-- **Page Navigation**: Main application navigation with 7 tabs
-- **Tab Bar**: Sub-navigation within panels
-
-### Layout Components
-- **Workspace Grid**: 3-column or 4-column responsive grid layout
-- **Sidebar**: Left sidebar for filters and search
-- **Workspace Column**: Content columns in the workspace grid
-- **Panel Header**: Section headers within columns
-
-## Accessibility Features
-
-PolicyPilot is built with accessibility as a core principle:
-
-### Color Contrast
-- All text meets WCAG AA standards (4.5:1 for normal text, 3:1 for large text)
-- Verified contrast ratios for all color combinations
-- Color is never the only means of conveying information
-
-### Keyboard Navigation
-- All interactive elements are keyboard accessible
-- Tab order follows visual order
-- Focus indicators are clearly visible (2px primary color outline)
-- Escape key closes modals and dropdowns
-
-### Screen Reader Support
-- Semantic HTML elements throughout (`nav`, `main`, `article`, `aside`)
-- ARIA labels on icon-only buttons
-- Dynamic content changes are announced
-- Form inputs have associated labels
-
-### Reduced Motion
-- Respects `prefers-reduced-motion` media query
-- Disables animations for users who prefer reduced motion
-- Maintains functionality without animations
-
-## Responsive Design
-
-The application adapts to different screen sizes with responsive breakpoints:
-
-### Desktop (1920px+)
-- Four-column layout with expanded right sidebar
-- Full navigation with all tabs visible
-- Optimal spacing and card sizes
-
-### Laptop (1400px - 1919px)
-- Four-column layout with collapsed right sidebar by default
-- Full navigation maintained
-- Slightly tighter spacing
-
-### Tablet (1120px - 1399px)
-- Stacked column layout
-- Full navigation maintained
-- Cards adapt to single-column layout
-
-### Mobile (768px - 1119px)
-- Hamburger menu navigation
-- Single-column layout
-- Touch-optimized button sizes (44px minimum)
-
-### Small Mobile (< 768px)
-- Full mobile layout
-- Stacked navigation
-- Optimized for small screens
-
-## Chat Features
-
-The AI-powered chat interface provides intelligent policy assistance through natural language queries:
-
-### Available Chat Capabilities
-
-1. **Drug Coverage Queries**: Ask about coverage for specific drugs across payers
-2. **Prior Authorization Criteria**: Get detailed PA requirements for drugs and plans
-3. **Cross-Plan Comparisons**: Compare coverage across multiple payers
-4. **Policy Changes**: Track and understand policy updates over time
-5. **Patient Readiness Checking**: ⚠️ **TO BE IMPLEMENTED** - Check if a patient meets prior authorization criteria
-
-### Patient Readiness via Chat
-
-**Status**: Implementation pending
-
-The chat interface will support patient readiness checking through natural language queries like:
-- "Does Linda Washington meet the criteria for Humira under Aetna?"
-- "Check if patient meets PA requirements for adalimumab"
-- "Is Sarah Anderson ready for Enbrel approval?"
-
-**Implementation Requirements**:
-- Integrate `check_patient_readiness` MCP tool with chat interface
-- Support patient context passing (FHIR data or demo patient selection)
-- Display criteria matching results in chat responses
-- Provide actionable feedback on missing criteria
-
-**Current Workaround**: Use the MCP tool directly via the server API until chat integration is complete.
-
-## Getting Started
-
-### Prerequisites
-- Node.js 18+ and npm
-- Modern web browser (Chrome, Firefox, Safari, Edge)
-
-### Installation
-
-```bash
-# Install dependencies
-npm install
-
-# Start development server
-npm run dev
-
-# Build for production
-npm run build
-
-# Run tests
-npm test
-```
-
-### Development
-
-The application uses:
-- **React** for UI components
-- **TypeScript** for type safety
-- **Vite** for fast development and building
-- **Vitest** for testing
-
-### Project Structure
-
-```
-src/
-├── frontend/
-│   ├── App.tsx                 # Main application component
-│   ├── styles.css              # Design system CSS
-│   └── components/             # Reusable components
-├── backend/
-│   └── server.ts               # Backend API server
-docs/
-├── design-system.md            # Design system documentation
-└── component-guide.md          # Component usage guide
-.kiro/
-└── specs/                      # Feature specifications
-```
-
-## Testing
-
-PolicyPilot includes comprehensive testing:
-
-### Visual Regression Tests
-- Snapshot tests for component rendering
-- Theme consistency verification
-- Responsive layout testing
-
-### Accessibility Tests
-- Color contrast ratio verification
-- Keyboard navigation testing
-- Focus indicator visibility
-- ARIA label presence
-
-### Integration Tests
-- Navigation flow testing
-- Search interaction testing
-- Comparison builder testing
-
-### Manual Testing
-- Visual consistency checklist
-- Interactive state verification
-- Cross-browser compatibility
-
-## Contributing
-
-When contributing to PolicyPilot, please follow these guidelines:
-
-### Code Style
-- Use CSS custom properties for all colors, spacing, and typography
-- Follow the established naming conventions for CSS classes
-- Maintain consistent spacing using the spacing scale
-- Use semantic HTML elements
-
-### Accessibility
-- Ensure all interactive elements are keyboard accessible
-- Provide visible focus indicators
-- Test with screen readers
-- Verify color contrast ratios
-
-### Testing
-- Write tests for new components
-- Update existing tests when modifying components
-- Run the full test suite before submitting changes
-
-## License
-
-[License information to be added]
-
-## Support
-
-For questions or issues, please [contact information to be added]
+> Built for the Anthropic x Prompt Opinion Hackathon · Track: Healthcare AI
 
 ---
 
-*Built with ❤️ for better healthcare policy intelligence*
+## The Problem
+
+Clinic staff spend 1–2 hours/day answering coverage questions. Payer policies are fragmented PDFs, change constantly, and live in different systems. There's no single source of truth — so providers make decisions on stale data or spend time on hold.
+
+## What It Does
+
+PolicyPilot ingests payer drug policies, normalizes them into a structured knowledge base, and gives clinic staff instant answers:
+
+- **AI Chat** — Ask "Is Herceptin covered for Jennifer Kim under Aetna?" and get a cited answer in seconds
+- **Drug Coverage Search** — Look up any drug across all loaded payers at once
+- **Cross-Payer Comparison** — Side-by-side policy differences with evidence drill-down
+- **Patient Readiness** — Match patient facts (diagnosis, prior therapies, labs) against PA criteria and get a pass/fail checklist
+- **Evidence Explorer** — Full-text search across policy documents with page-level citations
+- **Policy Change Tracking** — See exactly what changed between policy versions (cosmetic / operational / clinical severity)
+- **Next Steps Generator** — Role-specific guidance for clinic staff, payer analyst, and patient after coverage evaluation
+
+---
+
+## Demo
+
+> 📽️ [Demo video — Jennifer Kim's Herceptin coverage decision](https://youtu.be/placeholder)
+
+![PolicyPilot Screenshot](docs/screenshot.png)
+
+**Scenario:** Oncologist has Jennifer Kim (HER2+ metastatic breast cancer) ready for Herceptin. PolicyPilot answers the coverage question — Aetna vs UHC comparison with evidence — in under 3 minutes.
+
+---
+
+## Tech Stack
+
+| Layer      | Tech                                                              |
+| ---------- | ----------------------------------------------------------------- |
+| Frontend   | React + TypeScript + Vite                                         |
+| Backend    | Node.js + Express + TypeScript                                    |
+| AI         | Claude API (Anthropic) — chat, extraction, evaluation, next steps |
+| MCP        | StreamableHTTP transport for Prompt Opinion integration           |
+| Storage    | File-based JSON with versioning (no database)                     |
+| Deployment | Vercel (frontend) + Railway (backend)                             |
+
+**MCP Tools exposed (17 total):**
+`list-policies`, `get-policy-summary`, `compare-drug`, `ask-policy-question`, `get-drug-coverage`, `get-prior-auth`, `check-patient-readiness`, `upload-policy`, `parse-policy`, `diff-policies`, `get-policy-evidence`, `search-policy-rules`, `extract-patient-facts`, `evaluate-patient`, `generate-next-steps`, `get-case-summary`, `list-policy-versions`
+
+---
+
+## Challenges
+
+**Data standardization** — Every payer writes policy differently. Built a normalization layer that resolves drug aliases (bevacizumab → Avastin/biosimilars), maps PA criteria to a canonical schema, and flags ambiguous fields for manual review.
+
+**Hallucination risk in healthcare** — Every AI answer must be traceable. Implemented hybrid Q&A: deterministic lookup first, LLM only for synthesis, every claim linked back to source policy + page number.
+
+**Change classification** — Diffs between policy versions aren't equal. Built a classifier to tag changes as cosmetic (formatting), operational (workflow), or clinical (PA/step therapy/tier changes) so staff know what actually matters.
+
+---
+
+## What's Next
+
+- Expand to 50+ payers (currently: BCBS NC, Cigna, Aetna, UHC with synthetic data)
+- EHR integration for automatic coverage checks at point of care
+- Predictive denial risk scoring
+- Real-time payer policy feed ingestion
+
+---
+
+## Team
+
+| Name | Links |
+| --- | --- |
+| Tanmay Bhuskute | [GitHub](https://github.com/tanmaybhuskute) |
+| Tejas Shah | [GitHub](https://github.com/Hero4440) |
+
+---
+
+## Hackathon
+
+**Event:** Anthropic x Prompt Opinion Healthcare AI Hackathon  
+**Track:** Healthcare Policy Intelligence  
+**Submission:** [DevPost](https://devpost.com/software/policy-direct)
+
+---
+
+## Run Locally
+
+**Prerequisites:** Node.js 18+, npm, Claude API key
+
+```bash
+git clone https://github.com/your-org/policy-intelligence-lab
+cd policy-intelligence-lab
+npm install
+
+# Set env vars
+cp .env.example .env
+# Edit .env — add ANTHROPIC_API_KEY
+
+# Start backend (port 3000)
+npm run dev:server
+
+# Start frontend (port 4173) — in a second terminal
+npm run dev
+```
+
+Open `http://localhost:4173`
+
+Backend health check: `GET http://localhost:3000/api/health`  
+MCP endpoint: `http://localhost:3000/mcp` (StreamableHTTP)
+
+---
+
+## Deployment
+
+### Frontend → [Vercel](https://policy-intelligence-peach.vercel.app/)
+
+- Vercel auto-detects Vite config, deploys on push to `main`
+- Set `VITE_API_URL=https://<your-app>.railway.app` in Vercel environment variables
+
+### Backend → Railway
+
+- Railway detects `Dockerfile`, builds and deploys the Express + MCP server
+- Set `ANTHROPIC_API_KEY`, `NODE_ENV=production`, `PORT=3000` in Railway variables
+- Persistent volume mounts at `/data` for file-based policy storage across restarts
+- Public URLs auto-generated: `https://<your-app>.railway.app`
+
+```bash
+# Health check
+GET https://<your-app>.railway.app/api/health
+
+# MCP endpoint (for Prompt Opinion)
+https://<your-app>.railway.app/mcp
+```
